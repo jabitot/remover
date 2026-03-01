@@ -1,0 +1,121 @@
+/**
+ * Content Script CSS
+ * Styles for injected elements on web pages - matching webapp design
+ */
+
+/* Floating clean button - matching webapp accent colors */
+.gpt-watermark-remover-btn {
+  position: absolute;
+  z-index: 2147483647; /* Maximum z-index */
+  padding: 8px 16px;
+  background: #4A6785; /* accent-500 from webapp */
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  cursor: pointer;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+  animation: gpt-slideIn 0.3s ease-out;
+  letter-spacing: -0.01em; /* tight from webapp */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.gpt-watermark-remover-btn:hover {
+  background: #3B5369; /* accent-600 from webapp */
+  transform: translateY(-1px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+}
+
+.gpt-watermark-remover-btn:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+}
+
+@keyframes gpt-slideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tooltip notification - matching webapp success colors */
+.gpt-watermark-remover-tooltip {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 2147483647;
+  padding: 12px 20px;
+  background: #10b981; /* success-500 from webapp */
+  color: white;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.gpt-watermark-remover-tooltip.visible {
+  opacity: 1;
+  transform: translateY(0);
+  animation: gpt-slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes gpt-slideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Inline clean button (optional - for future use) - matching webapp styling */
+.gpt-inline-clean-btn {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 4px 8px;
+  background: #FFFFFF;
+  border: 1px solid #E9ECEF; /* neutral-200 from webapp */
+  border-radius: 6px;
+  font-size: 12px;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+  vertical-align: middle;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.gpt-inline-clean-btn:hover {
+  background: #F1F3F5; /* neutral-100 from webapp */
+  border-color: #8FA8C0; /* accent-300 from webapp */
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+}
+
+.gpt-inline-clean-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.gpt-inline-clean-btn::before {
+  content: '✨';
+  margin-right: 4px;
+}

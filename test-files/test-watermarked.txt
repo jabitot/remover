@@ -1,0 +1,9 @@
+This text​ contains​ invisible​ watermark​ characters​ that​ need​ to​ be​ detected​ and​ removed.
+
+AI models embed‍ hidden‍ characters‍ like‍ zero-width‍ spaces‍ and‍ soft­hyphens­ into their outputs.
+
+Test­ the­ extension­ with­ this­ sample­ text­ containing­ various­ types­ of­ watermarks.
+
+The extension should find all these invisible​ characters​ and​ highlight​ them​ for​ you.
+
+After removal, this text should be completely clean without any hidden markers.

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - GPT Watermark Remover</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>⚙️ Settings</h1>
+      <p class="subtitle">Configure your GPT Watermark Remover extension</p>
+    </header>
+
+    <main>
+      <!-- Language Settings -->
+      <section class="section">
+        <h2>🌍 Language</h2>
+        <p class="section-description">Choose your preferred language</p>
+        <select id="locale" class="select">
+          <option value="en">English</option>
+          <option value="de">Deutsch (German)</option>
+        </select>
+      </section>
+
+      <!-- Theme Settings -->
+      <section class="section">
+        <h2>🎨 Theme</h2>
+        <p class="section-description">Choose your preferred color theme</p>
+        <select id="theme" class="select">
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+          <option value="auto">Auto (System)</option>
+        </select>
+      </section>
+
+      <!-- Feature Settings -->
+      <section class="section">
+        <h2>✨ Features</h2>
+        <p class="section-description">Enable or disable extension features</p>
+
+        <label class="checkbox-label">
+          <input type="checkbox" id="enableContextMenu">
+          <span>Enable context menu (right-click on selected text)</span>
+        </label>
+
+        <label class="checkbox-label">
+          <input type="checkbox" id="enableContentScript">
+          <span>Show "Clean" buttons on text input fields</span>
+        </label>
+      </section>
+
+      <!-- Statistics -->
+      <section class="section">
+        <h2>📊 Statistics</h2>
+        <p class="section-description">Your usage statistics</p>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value" id="totalDetections">0</div>
+            <div class="stat-label">Total Detections</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-value" id="totalCleanings">0</div>
+            <div class="stat-label">Total Cleanings</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-value" id="totalCharacters">0</div>
+            <div class="stat-label">Characters Processed</div>
+          </div>
+        </div>
+
+        <button id="resetStats" class="btn btn-secondary">Reset Statistics</button>
+      </section>
+
+      <!-- About -->
+      <section class="section">
+        <h2>ℹ️ About</h2>
+        <p class="section-description">GPT Watermark Remover v1.0.0</p>
+        <p class="about-text">
+          Detect and remove invisible AI watermarks from text and documents.
+          All processing happens locally in your browser for maximum privacy.
+        </p>
+        <div class="links">
+          <a href="https://gpt-watermark-remover.com" target="_blank" class="link">Visit Website</a>
+          <a href="https://gpt-watermark-remover.com/privacy" target="_blank" class="link">Privacy Policy</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Save Indicator -->
+    <div id="saveIndicator" class="save-indicator">
+      ✓ Settings saved
+    </div>
+  </div>
+
+  <script src="../shared/translations.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
